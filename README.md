@@ -1,24 +1,24 @@
-AWS S3 Security Configuration
+AWS S3 Secure Bucket Setup:-
 
-This project demonstrates secure configuration of an Amazon S3 bucket using AWS security best practices. The objective is to restrict access, prevent public exposure, and allow only an authorized IAM user to access the bucket in read-only mode.
+This project demonstrates how to securely configure an Amazon S3 bucket by restricting access to a specific IAM user and blocking all public access.
 
-Project Objective
+Objective:-
 
-Configure an Amazon S3 bucket securely
+Create a secure S3 bucket
 
-Allow access only to a specific IAM user
+Block public access completely
 
-Block all public access
+Allow only authorized IAM user access
 
-Apply least privilege principle
+Follow least privilege security principle
 
-AWS Services Used
+Technologies Used:-
 
 Amazon S3
 
 AWS IAM
 
-Bucket Details
+Configuration Summary:-
 
 Bucket Name: security-demo-bucket-mowsh
 
@@ -26,47 +26,28 @@ Region: Asia Pacific (Mumbai)
 
 Public Access: Blocked
 
-IAM User Access
+Access Type: Private
 
-The following IAM user has read-only access to the bucket:
+IAM Access:-
 
-arn:aws:iam::066533305420:user/security-user
+A specific IAM user is granted read-only access to the bucket using IAM permissions and bucket policy.
 
-Bucket Policy
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowListBucket",
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": "arn:aws:iam::066533305420:user/security-user"
-      },
-      "Action": "s3:ListBucket",
-      "Resource": "arn:aws:s3:::security-demo-bucket-mowsh"
-    },
-    {
-      "Sid": "AllowGetObject",
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": "arn:aws:iam::066533305420:user/security-user"
-      },
-      "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::security-demo-bucket-mowsh/*"
-    }
-  ]
-}
+Can list bucket contents
 
-Security Measures Implemented
+Can read objects
+
+Cannot upload, delete, or modify files
+
+Security Measures:-
 
 Public access blocked at bucket level
 
-Access restricted using IAM user and bucket policy
+Access restricted using IAM user
 
-Only read permissions granted
+Read-only permissions applied
 
 No write or delete permissions
 
-Outcome
-
-The S3 bucket is securely configured and accessible only by the specified IAM user. Public and unauthorized access is completely restricted.
+Outcome:-
+The S3 bucket is securely configured and accessible only to the authorized IAM user.
+Public and unauthorized access is fully restricted.
